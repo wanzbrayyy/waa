@@ -1,0 +1,172 @@
+<div class="bg-white text-[#2d3436] overflow-x-hidden">
+
+  <!-- Header -->
+  <nav class="fixed top-0 left-0 right-0 bg-white/90 backdrop-blur-md border-b border-gray-200/80 z-50">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center py-4">
+        <a routerLink="/" class="text-lg font-extrabold text-gray-800 uppercase flex items-center">
+          <i class="fas fa-robot mr-2 text-[#4e54c8]"></i>FIONA
+        </a>
+        <div class="hidden md:flex items-center space-x-4">
+          <a href="#features" class="font-semibold text-gray-600 hover:text-[#4e54c8] transition-colors lowercase">fitur</a>
+          <a href="#pricing" class="font-semibold text-gray-600 hover:text-[#4e54c8] transition-colors lowercase">harga</a>
+          <a routerLink="/login" class="font-bold text-[#4e54c8] border border-[#4e54c8] rounded-full px-5 py-2 text-sm hover:bg-[#4e54c8] hover:text-white transition-all lowercase">masuk</a>
+          <a routerLink="/register" class="font-bold text-white bg-[#4e54c8] rounded-full px-5 py-2 text-sm hover:bg-[#8f94fb] transition-all shadow-lg shadow-[#4e54c8]/30 lowercase">daftar sekarang</a>
+        </div>
+        <div class="md:hidden">
+          <button class="text-gray-600">
+            <i class="fas fa-bars fa-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center pt-20 bg-radial-gradient">
+    <div class="absolute top-[-100px] right-[-100px] w-[500px] h-[500px] bg-[#4e54c8]/10 rounded-full blur-3xl -z-10"></div>
+    <div class="absolute bottom-10 left-[-50px] w-[300px] h-[300px] bg-[#8f94fb]/10 rounded-full blur-3xl -z-10"></div>
+    <div class="container mx-auto px-4">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-block bg-[#4e54c8]/10 text-[#4e54c8] px-4 py-2 rounded-full text-xs uppercase font-bold mb-4">
+            <i class="fas fa-bolt mr-1"></i> panel bot v2.0 stabil
+          </span>
+          <h1 class="text-4xl md:text-6xl font-extrabold text-gray-800 mb-4 uppercase leading-tight">
+            kelola bot whatsapp <br>
+            <span class="text-gradient h-20 block">{{ typedText() }}<span class="animate-ping">|</span></span>
+          </h1>
+          <p class="text-lg text-gray-500 mb-8 lowercase">
+            solusi bot whatsapp berbasis cloud tanpa scan qr. fitur lengkap mulai dari auto reply, broadcast, hingga bug tools canggih. aktif 24 jam nonstop.
+          </p>
+          <div class="flex gap-4">
+            <a routerLink="/register" class="text-white bg-[#4e54c8] rounded-full px-8 py-3 font-bold uppercase hover:bg-[#8f94fb] transition-transform hover:scale-105 shadow-lg shadow-[#4e54c8]/30">
+              mulai gratis
+            </a>
+          </div>
+        </div>
+        <div>
+          <div class="relative transform perspective-1000 rotate-y-[-10deg] rotate-x-[5deg] hover:rotate-y-0 hover:rotate-x-0 transition-transform duration-500">
+            <img src="https://files.catbox.moe/r30gb3.jpg?w=1380" alt="Dashboard Preview" class="rounded-2xl shadow-2xl border-8 border-white w-full">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h6 class="text-sm font-bold uppercase text-[#4e54c8] mb-2">fitur unggulan</h6>
+        <h2 class="text-4xl font-extrabold text-gray-800 uppercase">teknologi bot mutakhir</h2>
+        <p class="lowercase text-gray-500">semua yang anda butuhkan untuk otomatisasi whatsapp</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        @for (feature of features; track feature.title) {
+          <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300 hover:border-[#4e54c8]">
+            <div class="w-16 h-16 rounded-xl flex items-center justify-center bg-[#4e54c8]/10 text-[#4e54c8] text-2xl mb-6">
+              <i class="fas {{ feature.icon }}"></i>
+            </div>
+            <h5 class="font-bold text-lg uppercase mb-3 text-gray-800">{{ feature.title }}</h5>
+            <p class="lowercase text-gray-500">{{ feature.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h6 class="text-sm font-bold uppercase text-[#4e54c8] mb-2">paket berlangganan</h6>
+        <h2 class="text-4xl font-extrabold text-gray-800 uppercase">pilih sesuai kebutuhan</h2>
+        <p class="lowercase text-gray-500">mulai gratis, upgrade untuk kekuatan penuh</p>
+      </div>
+      <div class="flex flex-col lg:flex-row justify-center items-center gap-8">
+        <!-- Starter Plan -->
+        <div class="w-full lg:w-1/3 bg-white p-8 rounded-2xl shadow-md border border-gray-200 text-center transition-transform hover:scale-105">
+          <h4 class="font-bold text-xl uppercase mb-3">Starter</h4>
+          <h2 class="text-5xl font-extrabold text-gray-800 mb-1">Rp 0</h2>
+          <span class="text-gray-500 lowercase">selamanya</span>
+          <hr class="my-6">
+          <ul class="text-left space-y-3 mb-8">
+            <li class="lowercase text-gray-600"><i class="fas fa-check text-green-500 mr-3"></i> 2 sesi bot</li>
+            <li class="lowercase text-gray-600"><i class="fas fa-check text-green-500 mr-3"></i> fitur dasar</li>
+            <li class="lowercase text-gray-600"><i class="fas fa-check text-green-500 mr-3"></i> mode publik</li>
+            <li class="lowercase text-gray-400 line-through"><i class="fas fa-times text-red-400 mr-3"></i> menu bug</li>
+          </ul>
+          <a routerLink="/register" class="w-full block bg-white text-[#4e54c8] border-2 border-[#4e54c8] rounded-full py-3 font-bold uppercase hover:bg-[#4e54c8] hover:text-white transition-all">Daftar Gratis</a>
+        </div>
+        <!-- Premium Plan -->
+        <div class="w-full lg:w-1/3 bg-gradient-to-br from-[#4e54c8] to-[#8f94fb] p-8 rounded-2xl shadow-xl text-white text-center relative transform lg:scale-110">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-yellow-400 text-gray-800 px-4 py-1 rounded-full text-sm font-bold uppercase shadow-lg">Paling Laris</div>
+          <h4 class="font-bold text-xl uppercase mb-3">Premium</h4>
+          <h2 class="text-5xl font-extrabold mb-1">Rp 5rb</h2>
+          <span class="text-white/70 lowercase">sekali bayar</span>
+          <hr class="my-6 border-white/30">
+          <ul class="text-left space-y-3 mb-8">
+            <li class="lowercase"><i class="fas fa-check-circle mr-3"></i> 10 sesi bot</li>
+            <li class="lowercase"><i class="fas fa-check-circle mr-3"></i> buka menu bug</li>
+            <li class="lowercase"><i class="fas fa-check-circle mr-3"></i> prioritas server</li>
+            <li class="lowercase"><i class="fas fa-check-circle mr-3"></i> akses fitur baru</li>
+          </ul>
+          <a routerLink="/register" class="w-full block bg-white text-[#4e54c8] rounded-full py-3 font-bold uppercase hover:bg-gray-100 transition-all shadow-lg">Upgrade Sekarang</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+    <!-- CTA / Donate -->
+  <section class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="bg-gray-100 rounded-2xl p-10 text-center max-w-4xl mx-auto">
+        <i class="fas fa-heart text-red-500 text-5xl mb-4"></i>
+        <h3 class="text-3xl font-extrabold uppercase text-gray-800">Dukung Pengembangan</h3>
+        <p class="lowercase text-gray-500 my-4">
+          Aplikasi ini dikembangkan dengan cinta. Anda bisa memberikan dukungan donasi berapapun untuk membantu biaya server.
+        </p>
+        <button (click)="isDonateModalOpen.set(true)" class="bg-yellow-500 text-white rounded-full px-8 py-4 font-bold uppercase shadow-lg shadow-yellow-500/30 hover:bg-yellow-600 transition-all">
+          <i class="fas fa-coffee mr-2"></i> Traktir Kopi
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 bg-gray-800 text-white">
+    <div class="container mx-auto px-4 text-center">
+      <p class="lowercase text-gray-400">&copy; {{ currentYear }} Fiona, made by wanzofc</p>
+    </div>
+  </footer>
+
+  <!-- Donate Modal -->
+    @if (isDonateModalOpen()) {
+    <div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md">
+        <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+          <h5 class="font-bold text-lg uppercase text-gray-800">Donasi Sukarela</h5>
+          <button (click)="isDonateModalOpen.set(false)" class="text-gray-400 hover:text-gray-800">
+            <i class="fas fa-times fa-lg"></i>
+          </button>
+        </div>
+        <form (submit)="$event.preventDefault(); isDonateModalOpen.set(false)">
+          <div class="p-6">
+            <div class="bg-blue-50 text-blue-700 p-3 rounded-lg text-sm mb-4">
+              <i class="fas fa-info-circle mr-2"></i>Mock payment flow. No real transaction will occur.
+            </div>
+            <label class="font-bold text-sm text-gray-500 uppercase mb-2 block">Nominal (RP)</label>
+            <input type="number" name="amount" [(ngModel)]="donateAmount" class="w-full text-lg p-3 bg-white border border-gray-300 text-gray-900 focus:border-[#4e54c8] focus:ring-[#4e54c8] rounded-lg font-bold outline-none transition-all" placeholder="10000" min="1000">
+          </div>
+          <div class="p-6 bg-gray-50 rounded-b-2xl">
+            <button type="submit" class="w-full bg-[#4e54c8] text-white rounded-full py-3 font-bold uppercase hover:bg-[#8f94fb] transition-all">
+              Lanjut Pembayaran
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+</div>

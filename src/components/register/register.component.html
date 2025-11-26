@@ -1,0 +1,47 @@
+
+<div class="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <a routerLink="/" class="text-2xl font-extrabold text-gray-800 uppercase flex items-center justify-center">
+        <i class="fas fa-robot mr-2 text-[#4e54c8]"></i>FIONA
+      </a>
+      <p class="text-gray-500 mt-2">Create an account to get started.</p>
+    </div>
+    <div class="bg-white p-8 rounded-2xl shadow-lg">
+      <form #registerForm="ngForm" (ngSubmit)="register()">
+        <div class="mb-4">
+          <label class="block text-sm font-bold text-gray-600 mb-2" for="username">Username</label>
+          <input [(ngModel)]="username" name="username" id="username" type="text" class="w-full p-3 bg-white border border-gray-300 text-gray-900 rounded-lg focus:border-[#4e54c8] focus:ring-[#4e54c8] outline-none transition-all" placeholder="yourusername" required>
+        </div>
+        <div class="mb-4">
+          <label class="block text-sm font-bold text-gray-600 mb-2" for="email">Email Address</label>
+          <input [(ngModel)]="email" #emailInput="ngModel" name="email" id="email" type="email" class="w-full p-3 bg-white border border-gray-300 text-gray-900 rounded-lg focus:border-[#4e54c8] focus:ring-[#4e54c8] outline-none transition-all" placeholder="you@example.com" required email>
+           @if (emailInput.invalid && (emailInput.dirty || emailInput.touched)) {
+            <div class="text-red-500 text-xs mt-1 pl-1">
+              @if (emailInput.errors?.['required']) {
+                <span>Email is required.</span>
+              }
+              @if (emailInput.errors?.['email']) {
+                <span>Please enter a valid email format.</span>
+              }
+            </div>
+          }
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-bold text-gray-600 mb-2" for="password">Password</label>
+          <input [(ngModel)]="password" name="password" id="password" type="password" class="w-full p-3 bg-white border border-gray-300 text-gray-900 rounded-lg focus:border-[#4e54c8] focus:ring-[#4e54c8] outline-none transition-all" placeholder="••••••••" required>
+        </div>
+        <button type="submit" [disabled]="isLoading() || !registerForm.form.valid" class="w-full bg-[#4e54c8] text-white rounded-full py-3 font-bold uppercase hover:bg-[#8f94fb] transition-all disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center">
+           @if(isLoading()){
+            <i class="fas fa-spinner fa-spin mr-2"></i> Creating Account...
+          } @else {
+            Register
+          }
+        </button>
+      </form>
+      <p class="text-center text-sm text-gray-500 mt-6">
+        Already have an account? <a routerLink="/login" class="font-bold text-[#4e54c8] hover:underline">Login here</a>
+      </p>
+    </div>
+  </div>
+</div>

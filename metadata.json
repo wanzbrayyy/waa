@@ -1,0 +1,5 @@
+{
+  "name": "Fiona Bot - Web Panel",
+  "description": "A web panel to manage your WhatsApp bots. This application provides a feature-rich dashboard to connect, configure, and monitor your WhatsApp bot sessions using a simple pairing code method, without needing to scan a QR code.",
+  "requestFramePermissions": []
+}
